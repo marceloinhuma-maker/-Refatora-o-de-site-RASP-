@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RASP Automação - Uma empresa em conexão com sua automação</title>
+  <meta name="description" content="Especialistas em instalações elétricas, automação industrial, montagem de painéis e projetos de alta precisão.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN Engine -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Tailwind Configuration (Design System Tokens) -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#191c1d",
+            "on-tertiary-container": "#29394d",
+            "on-background": "#191c1d",
+            "surface-container-highest": "#e1e3e4",
+            "primary": "#964900",
+            "on-secondary-fixed": "#1c1b1b",
+            "secondary-container": "#e2dfde",
+            "background": "#f8f9fa",
+            "surface-tint": "#964900",
+            "tertiary-fixed": "#d3e4fe",
+            "outline-variant": "#ddc1b0",
+            "on-tertiary-fixed": "#0b1c30",
+            "primary-fixed": "#ffdcc6",
+            "on-primary": "#ffffff",
+            "primary-container": "#f58220",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#564336",
+            "on-primary-fixed-variant": "#723600",
+            "on-secondary-fixed-variant": "#474746",
+            "on-primary-container": "#5b2a00",
+            "secondary": "#5f5e5e",
+            "surface-variant": "#e1e3e4",
+            "tertiary-fixed-dim": "#b7c8e1",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-container-high": "#e7e8e9",
+            "on-error-container": "#93000a",
+            "tertiary": "#505f76",
+            "secondary-fixed": "#e5e2e1",
+            "surface-container": "#edeeef",
+            "surface-container-lowest": "#ffffff",
+            "outline": "#8a7264",
+            "surface-container-low": "#f3f4f5",
+            "surface-bright": "#f8f9fa",
+            "error-container": "#ffdad6",
+            "surface": "#f8f9fa",
+            "inverse-primary": "#ffb786",
+            "inverse-surface": "#2e3132",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#d9dadb",
+            "on-primary-fixed": "#311300",
+            "primary-fixed-dim": "#ffb786",
+            "secondary-fixed-dim": "#c8c6c5",
+            "tertiary-container": "#92a2bb",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#636262",
+            "on-tertiary-fixed-variant": "#38485d",
+            "warning-orange": "#f58220",
+            "precision-white": "#191c1d",
+            "deep-black": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "xs": "4px",
+            "sm": "8px",
+            "lg": "24px",
+            "gutter": "20px",
+            "base": "4px",
+            "margin": "32px",
+            "md": "16px",
+            "xl": "40px",
+            "section-padding": "5rem",
+            "grid-gutter": "1.5rem",
+            "stack-lg": "2rem",
+            "stack-md": "1rem",
+            "grid-margin": "2rem",
+            "stack-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-xl": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500" }],
+            "headline-xl": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col relative overflow-x-hidden bg-circuit-pattern">
+
+  <!-- Header / Navigation -->
+  <header class="fixed top-0 w-full z-50">
+    <nav aria-label="Navegação Principal" class="bg-surface/80 backdrop-blur-md border-b border-outline-variant/20 shadow-sm transition-all duration-300 ease-in-out">
+      <div class="flex justify-between items-center h-20 px-grid-margin max-w-7xl mx-auto">
+        <!-- Logo -->
+        <a class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2" href="#inicio">
+          <img alt="RASP Automação Logo" class="h-10 object-contain" src="assets/img/logotipo.png">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden md:flex gap-8 items-center font-label-md text-label-md uppercase tracking-wider">
+          <a class="text-primary border-b-2 border-primary pb-1 transition-all duration-300 ease-in-out hover:text-primary" href="#inicio">Início</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#quem-somos">Quem Somos</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#servicos">Serviços</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#parceiros">Parceiros</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#contato">Contato</a>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="hidden md:block">
+          <a class="inline-flex items-center justify-center bg-primary-container text-white px-6 py-3 rounded hover:bg-opacity-90 transition-all duration-300 font-label-md text-label-md uppercase tracking-wider shadow-[0_0_15px_rgba(245,130,32,0.2)]" href="#contato">
+            Solicitar Orçamento
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-button" aria-label="Abrir Menu" aria-expanded="false" class="md:hidden text-on-surface p-2 focus:outline-none">
+          <span class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-outline-variant/20 px-6 py-4 flex flex-col gap-4 shadow-lg">
+        <a class="text-primary font-semibold py-2 border-b border-outline-variant/10" href="#inicio">Início</a>
+        <a class="text-on-surface-variant hover:text-primary py-2 border-b border-outline-variant/10" href="#quem-somos">Quem Somos</a>
+        <a class="text-on-surface-variant hover:text-primary py-2 border-b border-outline-variant/10" href="#servicos">Serviços</a>
+        <a class="text-on-surface-variant hover:text-primary py-2 border-b border-outline-variant/10" href="#parceiros">Parceiros</a>
+        <a class="text-on-surface-variant hover:text-primary py-2 border-b border-outline-variant/10" href="#contato">Contato</a>
+        <a class="inline-flex items-center justify-center bg-primary-container text-white px-6 py-3 rounded font-label-md uppercase tracking-wider mt-2" href="#contato">
+          Solicitar Orçamento
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow pt-20">
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[80vh] flex items-center pt-section-padding pb-section-padding" id="inicio">
+      <!-- Background Image Overlay -->
+      <div class="absolute inset-0 z-0">
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-70" style="background-image: url('assets/img/hero-bg.png');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-background/90 to-background/40"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-grid-gutter items-center">
+        <div class="flex flex-col gap-stack-lg items-center text-center lg:col-span-12">
+          
+          <div class="inline-flex items-center gap-2 border border-outline-variant/30 bg-surface-container-low/50 backdrop-blur-sm px-4 py-2 rounded-full w-fit">
+            <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Sistemas Online</span>
+          </div>
+
+          <h1 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-surface leading-tight">
+            Uma empresa em conexão <br>
+            <span class="text-primary-container">com sua automação</span>
+          </h1>
+
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+            Especialistas em instalações elétricas, automação industrial, montagem de painéis e projetos de alta precisão.
+          </p>
+
+          <div class="flex flex-wrap gap-4 pt-4 justify-center">
+            <a class="inline-flex items-center justify-center gap-2 bg-primary-container text-white px-8 py-4 rounded hover:bg-primary-container/90 transition-all duration-300 font-label-md text-label-md uppercase tracking-wider shadow-[0_0_20px_rgba(245,130,32,0.3)]" href="#contato">
+              <span class="material-symbols-outlined">bolt</span>
+              Solicitar Orçamento
+            </a>
+            <a class="inline-flex items-center justify-center gap-2 bg-transparent border border-outline text-on-surface px-8 py-4 rounded hover:bg-black/5 transition-all duration-300 font-label-md text-label-md uppercase tracking-wider" href="#servicos">
+              Conhecer Serviços
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Quem Somos Section -->
+    <section class="py-section-padding px-grid-margin relative" id="quem-somos">
+      <!-- Decorative circuit line -->
+      <div class="absolute left-0 top-1/2 w-24 h-px bg-outline-variant/50 hidden lg:block">
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-outline-variant/50"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-grid-gutter items-center">
+        <div class="lg:col-span-5 relative">
+          <div class="glass-panel p-2 rounded-lg relative overflow-hidden aspect-[4/3] group">
+            <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary-container z-10 m-4"></div>
+            <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary-container z-10 m-4"></div>
+            <img alt="Instalação industrial moderna de automação" class="w-full h-full object-cover rounded opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="assets/img/imagem-empresa.png">
+            <div class="absolute inset-0 bg-gradient-to-tr from-background/40 to-transparent"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 lg:col-start-7 flex flex-col gap-stack-md">
+          <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Quem Somos
+          </h2>
+          <div class="w-12 h-1 bg-primary-container mb-4"></div>
+          <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+            Rasp Automação é uma empresa especializada nas áreas de instalações elétricas, automação industrial, montagem de painéis elétricos e projetos industriais.
+          </p>
+          <ul class="flex flex-col gap-3 mt-6 font-label-md text-label-md text-on-surface">
+            <li class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary-container text-[20px]">check_circle</span>
+              Alta Precisão Técnica
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary-container text-[20px]">check_circle</span>
+              Soluções Customizadas
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary-container text-[20px]">check_circle</span>
+              Suporte Especializado
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-section-padding px-grid-margin bg-surface-container-lowest/50 relative" id="servicos">
+      <div class="max-w-7xl mx-auto flex flex-col gap-stack-lg relative">
+        
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Nossos Serviços</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant">Selecione as imagens para ver as descrições. Veja mais detalhes abaixo!</p>
+        </div>
+
+        <!-- Bento Grid / Carousel for Services -->
+        <div class="relative group/carousel">
+          <!-- Previous Button -->
+          <button id="carousel-prev" aria-label="Anterior" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 bg-white shadow-lg rounded-full p-2 text-primary-container hover:bg-primary-container hover:text-white transition-all duration-300 opacity-0 group-hover/carousel:opacity-100 hidden md:flex items-center justify-center border border-outline-variant/30">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          
+          <!-- Next Button -->
+          <button id="carousel-next" aria-label="Próximo" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 bg-white shadow-lg rounded-full p-2 text-primary-container hover:bg-primary-container hover:text-white transition-all duration-300 opacity-0 group-hover/carousel:opacity-100 hidden md:flex items-center justify-center border border-outline-variant/30">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+
+          <!-- Scrollable Container -->
+          <div class="carousel-container flex flex-row gap-6 overflow-x-auto scroll-smooth no-scrollbar pb-4 px-2">
+            
+            <!-- Service 1 -->
+            <article class="service-card glass-panel rounded-lg overflow-hidden relative group h-[300px] cursor-pointer flex-shrink-0 w-[300px]">
+              <img alt="Instalações elétricas" class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:opacity-40 transition-opacity duration-500" src="assets/img/img1.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2 transform transition-transform duration-300 group-hover:-translate-y-4">
+                <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center border border-outline-variant/30 mb-2">
+                  <span class="material-symbols-outlined text-primary-container">electric_bolt</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Instalações elétricas</h3>
+              </div>
+              <div class="service-overlay absolute inset-0 bg-white/90 backdrop-blur-sm p-6 flex flex-col justify-center items-start border-t-2 border-primary-container">
+                <span class="material-symbols-outlined text-primary-container mb-4 text-[32px]">electric_bolt</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Instalações elétricas</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant line-clamp-4">Executamos instalações elétricas residenciais e industriais, instalação de eletro-calhas, quadros elétricos, quadros para alimentação de máquinas, iluminação, DPS.</p>
+              </div>
+            </article>
+
+            <!-- Service 2 -->
+            <article class="service-card glass-panel rounded-lg overflow-hidden relative group h-[300px] cursor-pointer flex-shrink-0 w-[300px]">
+              <img alt="Controle e Automação" class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:opacity-40 transition-opacity duration-500" src="assets/img/img2.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2 transform transition-transform duration-300 group-hover:-translate-y-4">
+                <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center border border-outline-variant/30 mb-2">
+                  <span class="material-symbols-outlined text-primary-container">memory</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Controle e Automação</h3>
+              </div>
+              <div class="service-overlay absolute inset-0 bg-white/90 backdrop-blur-sm p-6 flex flex-col justify-center items-start border-t-2 border-primary-container">
+                <span class="material-symbols-outlined text-primary-container mb-4 text-[32px]">memory</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Controle e Automação</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant line-clamp-4">Oferecemos soluções de Controle de Movimento- servomotores, inversores de frequência, CLPs, IHMs e automação de processos e máquinas industriais.</p>
+              </div>
+            </article>
+
+            <!-- Service 3 -->
+            <article class="service-card glass-panel rounded-lg overflow-hidden relative group h-[300px] cursor-pointer flex-shrink-0 w-[300px]">
+              <img alt="Montagem de Painéis Elétricos" class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:opacity-40 transition-opacity duration-500" src="assets/img/img3.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2 transform transition-transform duration-300 group-hover:-translate-y-4">
+                <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center border border-outline-variant/30 mb-2">
+                  <span class="material-symbols-outlined text-primary-container">developer_board</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Montagem de Painéis</h3>
+              </div>
+              <div class="service-overlay absolute inset-0 bg-white/90 backdrop-blur-sm p-6 flex flex-col justify-center items-start border-t-2 border-primary-container">
+                <span class="material-symbols-outlined text-primary-container mb-4 text-[32px]">developer_board</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Montagem de Painéis</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant line-clamp-4">Montagem e Retrofit de Painéis Elétricos, Diagramação de esquemas elétricos.</p>
+              </div>
+            </article>
+
+            <!-- Service 4 -->
+            <article class="service-card glass-panel rounded-lg overflow-hidden relative group h-[300px] cursor-pointer flex-shrink-0 w-[300px]">
+              <img alt="Projetos Elétricos" class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:opacity-40 transition-opacity duration-500" src="assets/img/img4.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2 transform transition-transform duration-300 group-hover:-translate-y-4">
+                <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center border border-outline-variant/30 mb-2">
+                  <span class="material-symbols-outlined text-primary-container">architecture</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Projetos Elétricos</h3>
+              </div>
+              <div class="service-overlay absolute inset-0 bg-white/90 backdrop-blur-sm p-6 flex flex-col justify-center items-start border-t-2 border-primary-container">
+                <span class="material-symbols-outlined text-primary-container mb-4 text-[32px]">architecture</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Projetos Elétricos</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant line-clamp-4">Desenvolvemos projetos elétricos conforme análise de sua aplicação. Você é o conhecedor do processo e nós tornamos real a sua necessidade.</p>
+              </div>
+            </article>
+
+            <!-- Service 5 -->
+            <article class="service-card glass-panel rounded-lg overflow-hidden relative group h-[300px] cursor-pointer flex-shrink-0 w-[300px]">
+              <img alt="Manutenção em Geral" class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:opacity-40 transition-opacity duration-500" src="assets/img/img5.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2 transform transition-transform duration-300 group-hover:-translate-y-4">
+                <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center border border-outline-variant/30 mb-2">
+                  <span class="material-symbols-outlined text-primary-container">build</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Manutenção em Geral</h3>
+              </div>
+              <div class="service-overlay absolute inset-0 bg-white/90 backdrop-blur-sm p-6 flex flex-col justify-center items-start border-t-2 border-primary-container">
+                <span class="material-symbols-outlined text-primary-container mb-4 text-[32px]">build</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Manutenção em Geral</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant line-clamp-4">Manutenção de máquinas em geral, sistemas elétricos industriais e residenciais, manutenção preventiva, upgrades.</p>
+              </div>
+            </article>
+
+            <!-- Service 6 -->
+            <article class="service-card glass-panel rounded-lg overflow-hidden relative group h-[300px] cursor-pointer flex-shrink-0 w-[300px]">
+              <img alt="Programação de CLPs e IHMs" class="w-full h-full object-cover mix-blend-multiply opacity-80 group-hover:opacity-40 transition-opacity duration-500" src="assets/img/img6.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2 transform transition-transform duration-300 group-hover:-translate-y-4">
+                <div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center border border-outline-variant/30 mb-2">
+                  <span class="material-symbols-outlined text-primary-container">terminal</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Programação de CLPs</h3>
+              </div>
+              <div class="service-overlay absolute inset-0 bg-white/90 backdrop-blur-sm p-6 flex flex-col justify-center items-start border-t-2 border-primary-container">
+                <span class="material-symbols-outlined text-primary-container mb-4 text-[32px]">terminal</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Programação de CLPs e IHMs</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant line-clamp-4">Programação de CLPs e IHMs adequados a sua aplicação e em conformidade com a norma IEC61131-3.</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Partners Banner -->
+    <section class="py-12 border-y border-outline-variant/20 bg-surface-container-lowest relative overflow-hidden" id="parceiros">
+      <div class="flex flex-col max-w-7xl mx-auto">
+        <h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-8 px-grid-margin text-center">Nossos Parceiros</h4>
+        <div class="px-grid-margin flex justify-center items-center">
+          <img class="max-w-full h-auto object-contain mx-auto" src="assets/img/parceiros.png" alt="Nossos Parceiros">
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-section-padding px-grid-margin relative" id="contato">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-grid-gutter">
+        
+        <div class="flex flex-col gap-6">
+          <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Entre em Contato
+          </h2>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+            Pronto para otimizar sua automação? Fale com nossa equipe técnica.
+          </p>
+          <div class="glass-panel p-6 rounded-lg flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-primary-container">phone_iphone</span>
+            </div>
+            <div>
+              <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Telefone / WhatsApp</p>
+              <p class="font-headline-md text-headline-md text-on-surface">11 96398-7438 (vivo)</p>
+            </div>
+          </div>
+          <div class="glass-panel p-6 rounded-lg flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-primary-container">mail</span>
+            </div>
+            <div>
+              <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">E-mail</p>
+              <p class="font-body-lg text-body-lg text-on-surface">contato@raspautomacao.com.br</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel p-8 rounded-lg">
+          <form class="flex flex-col gap-4" onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso!');">
+            <div>
+              <label class="font-label-md text-label-md text-on-surface-variant block mb-2">Nome</label>
+              <input class="w-full bg-white border border-outline-variant/50 rounded p-3 text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" type="text" required>
+            </div>
+            <div>
+              <label class="font-label-md text-label-md text-on-surface-variant block mb-2">E-mail</label>
+              <input class="w-full bg-white border border-outline-variant/50 rounded p-3 text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" type="email" required>
+            </div>
+            <div>
+              <label class="font-label-md text-label-md text-on-surface-variant block mb-2">Mensagem</label>
+              <textarea class="w-full bg-white border border-outline-variant/50 rounded p-3 text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors resize-none" rows="4" required></textarea>
+            </div>
+            <button class="mt-4 bg-primary-container text-white py-3 px-6 rounded font-label-md text-label-md uppercase tracking-wider hover:bg-primary-container/90 transition-colors shadow-[0_0_15px_rgba(245,130,32,0.2)]" type="submit">
+              Enviar Mensagem
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer aria-label="Rodapé" class="bg-surface-container-lowest w-full py-section-padding border-t border-outline-variant/30">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-grid-gutter px-grid-margin max-w-7xl mx-auto">
+      
+      <div class="flex flex-col gap-4">
+        <a class="font-headline-md text-headline-md text-primary opacity-80 hover:opacity-100 transition-opacity" href="#inicio">
+          <img alt="RASP Automação Logo" class="h-10 object-contain" src="assets/img/logotipo-footer.png">
+        </a>
+        <p class="font-body-md text-body-md text-on-surface-variant text-sm mt-4">
+          © 2024 RASP Automação. Todos os direitos reservados.
+        </p>
+        <p class="font-label-sm text-label-sm text-on-surface-variant/50 mt-2">
+          Desenvolvido por Estúdio Criarte
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 font-body-md text-body-md">
+        <h4 class="font-label-md text-label-md text-on-surface mb-2">Navegação</h4>
+        <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="#inicio">Início</a>
+        <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="#quem-somos">Quem Somos</a>
+        <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="#servicos">Serviços</a>
+      </div>
+
+      <div class="flex flex-col gap-3 font-body-md text-body-md">
+        <h4 class="font-label-md text-label-md text-on-surface mb-2">Legal</h4>
+        <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="#servicos">Projetos</a>
+        <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="#contato">Contato</a>
+        <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="#">Políticas de Privacidade</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
